@@ -12,7 +12,9 @@ OathX is an academic capstone and experimental portfolio project by Ammaar Rehma
 | **Local authenticated workspace** | An invitation-only, fictional workspace on a separate local origin. Try Admin, Worker, or Viewer access, switch between fictional organizations, and explore device custody, Work, Activity, and Organization Orbit. [Local setup](docs/oathx/local-workspace.md) |
 | **Real-account pilot** | A future operational pilot. Hosted security qualification, operational approvals, and release verification are pending. |
 
-OathX evaluates information people record. Its findings describe recorded gaps and unknowns. The project does not discover devices, monitor them, scan for vulnerabilities, independently verify controls, or establish compliance.
+OathX evaluates information people record. Its findings describe recorded gaps and unknowns. The published v2.0.0 release does not discover devices, monitor them, scan for vulnerabilities, independently verify controls, or establish compliance.
+
+**Local v2.1 discovery prototype.** In an isolated lab, I tested importing a snapshot of recently learned IPv4 neighbors. An administrator can review an observation and link it to an existing device record or register a new one. This experimental preview runs locally and is unavailable in the public demo and published repository.
 
 ## Inside a fictional workspace
 
