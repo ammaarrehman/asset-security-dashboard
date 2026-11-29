@@ -1,0 +1,43 @@
+import { demoUrl, expect, expectNoAxeViolations, expectNoOverflow, openDemo, test, ui } from '../fixtures'
+
+test('findings retain observation history and support lifecycle and recency filters', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await openDemo(page, '/findings?category=patch')
+  const row = page.locator('.finding-row').filter({ hasText: 'Outreach Laptop 03' })
+  await expect(row.getByText('New', { exact: true })).toBeVisible()
+  await expect(row.locator('time').first()).toHaveAttribute('datetime', '2026-11-11T15:00:00.000Z')
+  await expectNoOverflow(page, 'mobile finding history')
+  await expectNoAxeViolations(page, 'mobile finding history')
+  await page.clock.setFixedTime(new Date('2026-11-20T16:30:00Z'))
+  await page.reload()
+  await expect(row.getByText('Ongoing', { exact: true })).toBeVisible()
+
+  const editPatch = async (value: string) => {
+    const { panel } = ui(page)
+    await page.goto(demoUrl + '#/inventory/demo-1')
+    await panel().getByRole('button', { name: 'Edit device' }).click()
+    await panel().getByLabel('Patch status').selectOption(value)
+    await panel().getByRole('button', { name: 'Save changes' }).click()
+    await expect(panel().getByRole('heading', { name: 'Outreach Laptop 03' })).toBeVisible()
+  }
+  await editPatch('Up to date')
+  await page.goto(demoUrl + '#/findings?category=patch')
+  await expect(row).toHaveCount(0)
+  await page.getByRole('combobox', { name: 'Finding state', exact: true }).selectOption('resolved')
+  await expect(row.getByText('Resolved', { exact: true })).toBeVisible()
+  await expect(row.locator('time').last()).toHaveAttribute('datetime', '2026-11-20T16:30:00.000Z')
+
+  await editPatch('Overdue')
+  await page.goto(demoUrl + '#/findings?category=patch')
+  await page.getByRole('combobox', { name: 'Last changed', exact: true }).selectOption('7')
+  await page.getByRole('combobox', { name: 'Sort by', exact: true }).selectOption('changed')
+  await expect(page).toHaveURL(demoUrl + '#/findings?category=patch&recent=7&sort=changed')
+  await expect(page.locator('.finding-row')).toHaveCount(1)
+  await expect(row.getByText('Reopened', { exact: true })).toBeVisible()
+  await expect(row.locator('time').first()).toHaveAttribute('datetime', '2026-11-11T15:00:00.000Z')
+  await page.reload()
+  await expect(row.getByText('Reopened', { exact: true })).toBeVisible()
+  await page.getByRole('combobox', { name: 'Last changed', exact: true }).selectOption('any')
+  await expect(page.locator('.finding-row').first()).toContainText('Outreach Laptop 03')
+})

@@ -1,0 +1,21 @@
+{
+  "description": "Frozen build of the v1 Cyber Ready Clinic capstone app. Do not edit or rebuild on deploy.",
+  "sourceCommit": "6ef0136d516979e10841fcbee30ae655b951bbba",
+  "sourceTag": "v1.0.0",
+  "basePath": "/asset-security-dashboard/",
+  "command": "git archive 6ef0136d516979e10841fcbee30ae655b951bbba | tar -x; npm ci; npx vite build --base /asset-security-dashboard/",
+  "node": "v24.22.1",
+  "files": {
+    "assets/IBMPlexMono-Medium-Latin1-CfBEoGIJ.woff2": "41201b658a328b9d00368215c2f1102770f80b15952ab82631e4006255e6365d",
+    "assets/IBMPlexMono-Regular-Latin1-DYPusg7z.woff2": "e8993d946649b9d01abb1ed06d574b19d8ea3e66b5c3948602db335c44c18e56",
+    "assets/IBMPlexSans-Light-Latin1-inJE14c2.woff2": "a21e7db1965d4c7af07213226fb11ccd2f61a87a0045ce1fed7cd22918431144",
+    "assets/IBMPlexSans-Medium-Latin1-B2CuUu4P.woff2": "b5610af04d0d4b5a14a621d96d974b993e945a065db1a8861918f69ef9321934",
+    "assets/IBMPlexSans-Regular-Latin1-BUjEsRx4.woff2": "b5ad7bd39f996144915f0ad9849a90183b27d8c28ad97ed98af5b1bebc51f6b1",
+    "assets/IBMPlexSans-SemiBold-Latin1-CIhZjzyK.woff2": "fff0ab3a88b0b4aa0b693e4f0201359a15183b08e3fa5696d1918d8f0ade8ad5",
+    "assets/index-DD3lNELC.js": "673fa3ec585aa7940b3b6b9a89425e39e97639a232ce454dd339be05513d8e80",
+    "assets/index-djPhu4HA.css": "0fb8cc9d647e45dbbf13677222fcce3399c63dfd8893666e5f439b4e38cb1c19",
+    "favicon.svg": "2770ba5ae882fe5a1787d5129b1f36e0308e29b74686a6365def7c2dffa92c21",
+    "index.html": "9153931d08e02c72a97121fc92350de9d041bf4a950f8296d4cd34d962136ab7",
+    "sample-assets.csv": "841da9d652b8fde523d70a9b007f893145e3ffb0e60674f688d489239430aaa6"
+  }
+}

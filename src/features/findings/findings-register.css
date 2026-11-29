@@ -1,0 +1,67 @@
+.page-findings .page-header { margin-bottom: var(--space-3); }
+.page-findings .register-views, .page-findings .history-filters { margin-bottom: var(--space-2); }
+.page-findings .list-summary { padding-bottom: var(--space-1); }
+.page-findings .findings-layout { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: var(--space-5); }
+.finding-register-main { min-width: 0; container-type: inline-size; }
+.finding-rule { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; align-items: baseline;
+  border: 1px solid var(--border-subtle); background: var(--bg-app); padding: var(--space-2) var(--space-3); border-radius: var(--radius-2); margin-bottom: var(--space-2); }
+.finding-rule h2 { font: var(--text-heading); margin-bottom: var(--space-1); }
+.finding-rule p { color: var(--text-secondary); font: var(--text-small); }
+.finding-rule-count { font-variant-numeric: tabular-nums; }
+.finding-rule-count span { display: block; }
+.finding-register { width: 100%; border-collapse: collapse; font: var(--text-ui); }
+.page-findings .finding-register .finding-row { display: table-row-group; padding: 0; }
+.finding-register th, .finding-register td { text-align: start; padding: 5px var(--space-2); }
+.finding-register thead { background: var(--bg-app); border-block: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.finding-register thead th { font: var(--text-label); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.finding-register-line { border-bottom: 1px solid var(--border-subtle); }
+.finding-register-line:hover { background: var(--bg-hover); }
+.finding-condition-title { display: block; font: var(--text-subheading); }
+.finding-register-line small { display: block; color: var(--text-secondary); font: var(--text-small); overflow-wrap: anywhere; }
+.finding-register-line small[data-kind="gap"] { color: var(--status-gap); }
+.finding-register-line small[data-kind="unknown"] { color: var(--status-unknown); }
+.register-device { width: 23%; min-width: 8rem; }
+.register-condition { width: 25%; }
+.register-evidence time { white-space: nowrap; }
+.register-evidence { min-width: 6rem; }
+.register-date { min-width: 7.4rem; }
+.register-date time { white-space: nowrap; font: var(--text-mono); }
+.register-lifecycle .history-state { border-color: transparent; padding-inline: 0; }
+.register-lifecycle .history-state[data-state="new"] { background: transparent; }
+.register-lifecycle .history-state[data-state="resolved"] { color: var(--status-ok); }
+.register-lifecycle .history-state[data-state="reopened"] { color: var(--status-gap); }
+.register-actions { white-space: nowrap; }
+.register-actions .button { padding-inline: var(--space-1); }
+.register-actions button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.register-detail-work { display: none; }
+.finding-register-detail { background: var(--bg-app); border-bottom: 1px solid var(--border-subtle); }
+.finding-register-detail > td { padding: var(--space-3); }
+.finding-register-detail > td > div { display: grid; justify-items: start; gap: var(--space-2); }
+.workarea[data-panel-open] .page-findings .findings-layout { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .page-findings .finding-state-select { display: none; }
+}
+@media (max-width: 899px) {
+  .page-findings .findings-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .page-findings .filter-item { min-height: 44px; }
+}
+@container (max-width: 760px) {
+  .finding-register .register-evidence { display: none; }
+}
+@container (max-width: 660px) {
+  .finding-register .register-work { display: none; }
+  .register-detail-work { display: flex; align-items: center; gap: var(--space-2); }
+}
+@container (max-width: 520px) {
+  .finding-register, .page-findings .finding-register .finding-row { display: block; }
+  .finding-register thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .finding-register-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 var(--space-2); padding-block: var(--space-1); }
+  .finding-register-line :is(th,td) { width: auto; min-width: 0; padding-block: var(--space-half); overflow-wrap: anywhere; }
+  .finding-register .register-device { grid-column: 1; }
+  .finding-register .register-condition { grid-column: 1; }
+  .finding-register .register-lifecycle { grid-column: 2; grid-row: 1; }
+  .finding-register .register-date { grid-column: 1; }
+  .finding-register .register-actions { grid-column: 2; grid-row: 2 / span 2; align-content: end; }
+  .register-actions .button, .finding-register .finding-device { min-height: 44px; }
+  .finding-register-detail:not([hidden]), .finding-register-detail td { display: block; }
+}
