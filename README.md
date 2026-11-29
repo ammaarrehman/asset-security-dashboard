@@ -1,6 +1,6 @@
 # OathX
 
-OathX is a device inventory and security hygiene capstone for small nonprofits. It helps teams see which devices they manage, which security controls they have recorded, what information is missing, and who is responsible for following up. Its rules turn saved observations into practical next steps for patching, endpoint protection, backups, and device reviews.
+OathX is an academic capstone and experimental portfolio project by Ammaar Rehman. It explores device inventory and security hygiene for small nonprofits. This release is for fictional demonstration and evaluation only. It helps teams see which devices they manage, which security controls they have recorded, what information is missing, and who is responsible for following up. Its rules turn saved observations into practical next steps for patching, endpoint protection, backups, and device reviews.
 
 [Try the fictional v2 demo](https://ammaarrehman.github.io/asset-security-dashboard/demo/) · [Open the original v1 capstone](https://ammaarrehman.github.io/asset-security-dashboard/) · [Read the original v1 documentation](https://github.com/ammaarrehman/asset-security-dashboard/blob/6ef0136d516979e10841fcbee30ae655b951bbba/README.md) · [Capstone presentation](docs/presentation/README.md)
 
@@ -8,9 +8,9 @@ OathX is a device inventory and security hygiene capstone for small nonprofits. 
 
 | Experience | What you can try |
 | --- | --- |
-| **Public v2 demo** | A browser-only inventory seeded with 18 fictional devices in a fresh browser profile, device records, findings, and follow-ups. Search for **Outreach Laptop 03**, open its record, and change its recorded patch status to see the finding update. Changes stay in that browser profile. First launch can copy a valid v1 inventory into a separate v2 record. The demo has no accounts or backend. |
+| **Public v2 demo** | A browser-only inventory with device records, findings, and follow-ups. A fresh browser profile starts with 18 fictional devices. Search for **Outreach Laptop 03**, open its record, and change its recorded patch status to see the finding update. Changes stay in that browser profile. First launch can copy a valid v1 inventory into a separate v2 record. The demo has no accounts or backend. |
 | **Local authenticated workspace** | An invitation-only, fictional workspace on a separate local origin. Try Admin, Worker, or Viewer access, switch between fictional organizations, and explore device custody, Work, Activity, and Organization Orbit. [Local setup](docs/oathx/local-workspace.md) |
-| **Real-account pilot** | A separately gated operational pilot. Hosted security qualification, operational approvals, and release verification are pending. |
+| **Real-account pilot** | A future operational pilot. Hosted security qualification, operational approvals, and release verification are pending. |
 
 OathX evaluates information people record. Its findings describe recorded gaps and unknowns. The project does not discover devices, monitor them, scan for vulnerabilities, independently verify controls, or establish compliance.
 
@@ -59,4 +59,6 @@ The build assembles `dist/pages` with the frozen v1 capstone at the original add
 
 The original CyberReady Clinic capstone introduced a browser-only device inventory and deterministic rules for recorded hygiene. OathX extends the same ideas to device history, remediation assignments, custody, and a shared workspace. The original build stays at its established URL so presentation links and the QR code still work. The original source, README, and 73-second demonstration remain available through the [v1 source snapshot](https://github.com/ammaarrehman/asset-security-dashboard/tree/6ef0136d516979e10841fcbee30ae655b951bbba) and [presentation kit](docs/presentation/README.md).
 
-[MIT license](LICENSE)
+## Credits and licensing
+
+Ammaar Rehman developed OathX as a CyberReady Clinic capstone. The project software and associated documentation are available under the [MIT license](LICENSE). Third-party code and fonts retain their own notices, including Lucide icons, Geist and Geist Mono, and IBM Plex in the historical capstone. [Third-party notices](THIRD-PARTY-NOTICES.txt)
