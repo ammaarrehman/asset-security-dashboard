@@ -1,0 +1,213 @@
+/* Shared design tokens. scripts/__tests__/tokens.test.mjs checks the semantic pairs below. */
+
+@font-face {
+  font-family: Geist;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/Geist-Latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/GeistMono-Latin.woff2") format("woff2");
+}
+
+/* theme: light */
+:root {
+  color-scheme: light;
+  --bg-app: #f5f5f6;
+  --bg-surface: #fafafa;
+  --bg-raised: #ffffff;
+  --bg-hover: #eeeef0;
+  --bg-selected: #ebe6fb;
+  --border-subtle: #e6e6e9;
+  --border-default: #d4d4d9;
+  --border-control: #75747d;
+  --text-primary: #161618;
+  --text-secondary: #47464f;
+  --text-tertiary: #5d5c66;
+  --accent: #6a4cd6;
+  --accent-strong: #5636c2;
+  --on-accent: #ffffff;
+  --status-ok: #1d7457;
+  --status-gap: #8a5200;
+  --status-unknown: #4a5577;
+  --danger: #b0352a;
+  --on-danger: #ffffff;
+  --wash-ok: #e3f2eb;
+  --wash-gap: #f8ecd5;
+  --wash-unknown: #e9ebf1;
+  --wash-danger: #fbe6e3;
+  --wash-accent: #f1edfd;
+  --viz-ok: #1f6f53;
+  --viz-gap: #f2b04a;
+  --viz-gap-edge: #9a5b00;
+  --viz-unknown: #6b7594;
+  --viz-track: #dcdce1;
+  --viz-hatch-bg: #eeeef0;
+  --brand-back: #4f33b8;
+  --brand-front: #8d72ea;
+  --grid-line: rgba(22,20,31,.035);
+  --overlay: rgb(22 22 24 / .32);
+  --shadow-raised: 0 12px 32px rgb(22 22 24 / .14), 0 1px 2px rgb(22 22 24 / .08);
+}
+
+/* theme: dark */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #0b0b0c;
+  --bg-surface: #111113;
+  --bg-raised: #17171a;
+  --bg-hover: #1c1c20;
+  --bg-selected: #1f1b2e;
+  --border-subtle: #1f1f23;
+  --border-default: #2c2c31;
+  --border-control: #77767f;
+  --text-primary: #ececef;
+  --text-secondary: #b2b1b8;
+  --text-tertiary: #908f99;
+  --accent: #a88bfa;
+  --accent-strong: #c4b2ff;
+  --on-accent: #130e24;
+  --status-ok: #6cc6a4;
+  --status-gap: #f0a63a;
+  --status-unknown: #a3abc4;
+  --danger: #f28b82;
+  --on-danger: #2a0c09;
+  --wash-ok: #0f1f1a;
+  --wash-gap: #22190b;
+  --wash-unknown: #17191f;
+  --wash-danger: #2a1313;
+  --wash-accent: #191529;
+  --viz-ok: #25735a;
+  --viz-gap: #f0a63a;
+  --viz-gap-edge: #f0a63a;
+  --viz-unknown: #a3abc4;
+  --viz-track: #25252a;
+  --viz-hatch-bg: #151517;
+  --brand-back: #a88bfa;
+  --brand-front: #d9d0fb;
+  --grid-line: rgba(255,255,255,.028);
+  --overlay: rgb(9 9 11 / .60);
+  --shadow-raised: 0 12px 32px rgb(0 0 0 / .40);
+}
+
+/* With no saved choice, follow the system. The tokens test checks this block matches the one above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg-app: #0b0b0c;
+    --bg-surface: #111113;
+    --bg-raised: #17171a;
+    --bg-hover: #1c1c20;
+    --bg-selected: #1f1b2e;
+    --border-subtle: #1f1f23;
+    --border-default: #2c2c31;
+    --border-control: #77767f;
+    --text-primary: #ececef;
+    --text-secondary: #b2b1b8;
+    --text-tertiary: #908f99;
+    --accent: #a88bfa;
+    --accent-strong: #c4b2ff;
+    --on-accent: #130e24;
+    --status-ok: #6cc6a4;
+    --status-gap: #f0a63a;
+    --status-unknown: #a3abc4;
+    --danger: #f28b82;
+    --on-danger: #2a0c09;
+    --wash-ok: #0f1f1a;
+    --wash-gap: #22190b;
+    --wash-unknown: #17191f;
+    --wash-danger: #2a1313;
+    --wash-accent: #191529;
+    --viz-ok: #25735a;
+    --viz-gap: #f0a63a;
+    --viz-gap-edge: #f0a63a;
+    --viz-unknown: #a3abc4;
+    --viz-track: #25252a;
+    --viz-hatch-bg: #151517;
+    --brand-back: #a88bfa;
+    --brand-front: #d9d0fb;
+    --grid-line: rgba(255,255,255,.028);
+    --overlay: rgb(9 9 11 / .60);
+    --shadow-raised: 0 12px 32px rgb(0 0 0 / .40);
+  }
+}
+
+:root {
+  /* The sign-in illustration stays on a dark surface in both themes. */
+  --illustration-bg: #111113;
+  --illustration-brand-back: #a88bfa;
+  --illustration-brand-front: #d9d0fb;
+  --illustration-grid: rgb(255 255 255 / .028);
+  --illustration-light: #211b32;
+  --illustration-line: #464052;
+  --illustration-plate: #201d29;
+  --illustration-muted: #938ba3;
+  --illustration-ink: #c4b2ff;
+  --illustration-text: #ececef;
+  --illustration-caption: #b2b1b8;
+
+  --font-sans: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-title: 600 1.625rem/1.875rem var(--font-sans);
+  --text-heading: 600 1.125rem/1.5rem var(--font-sans);
+  --text-subheading: 600 0.90625rem/1.25rem var(--font-sans);
+  --text-body: 400 0.875rem/1.3125rem var(--font-sans);
+  --text-ui: 400 0.84375rem/1.25rem var(--font-sans);
+  --text-small: 400 0.8125rem/1.25rem var(--font-sans);
+  --text-mono: 400 0.78125rem/1.125rem var(--font-mono);
+  --text-metric: 500 1.875rem/2rem var(--font-sans);
+  --text-label: 500 0.75rem/0.875rem var(--font-mono);
+  --tracking-tight: -0.022em;
+  --tracking-label: 0.07em;
+
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --sidebar-width: 192px;
+  --rail-width: 60px;
+  --topbar-height: 52px;
+  --content-pad: 28px;
+  --panel-width: 420px;
+  --reading-max: 1000px;
+  --row-height: 40px;
+  --row-height-record: 52px;
+  --control-height: 32px;
+  --control-compact: 32px;
+  --control-touch: 44px;
+
+  --radius-1: 4px;
+  --radius-2: 6px;
+  --radius-3: 8px;
+  --radius-4: 12px;
+  --radius-control: 7px;
+  --radius-panel: 10px;
+  --border-width: 1px;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --motion-fast: 120ms;
+  --motion-menu: 140ms;
+  --motion-panel: 180ms;
+}
+
+@media (max-width: 599px) {
+  :root { --content-pad: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-menu: 0ms; --motion-panel: 0ms; }
+}

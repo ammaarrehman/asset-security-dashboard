@@ -1,0 +1,45 @@
+.device-record { max-width: 95rem; }
+.record-navigation, .record-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.record-navigation { margin-bottom: var(--space-3); }
+.record-back, .record-siblings { display: inline-flex; align-items: center; min-height: 36px; gap: var(--space-1); }
+.record-header { padding-block-end: var(--space-4); }
+.record-header h1 { display: flex; align-items: baseline; gap: var(--space-2); font: var(--text-title); overflow-wrap: anywhere; }
+.record-header h1 svg { align-self: center; flex: none; }
+.record-header h1:focus { width: fit-content; }
+.record-metadata { color: var(--text-secondary); font: var(--text-small); margin-top: var(--space-1); overflow-wrap: anywhere; }
+.record-sections { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); border-block: 1px solid var(--border-subtle); margin-bottom: var(--space-6); }
+.record-sections a { display: inline-flex; min-height: 44px; padding-inline: var(--space-2); align-items: center; border-bottom: 2px solid transparent; color: var(--text-secondary); }
+.record-sections a[aria-current] { border-color: var(--accent); color: var(--text-primary); font-weight: 600; }
+.record-sections a:hover { background: var(--bg-hover); }
+.record-overview { display: grid; gap: var(--space-6); align-items: start; }
+.record-overview > * { min-width: 0; }
+.record-overview .detail-section + .detail-section { margin-block-start: var(--space-5); }
+.record-overview .detail-section h2, .device-history h2, .record-control-header h3 { font: var(--text-heading); }
+.record-control-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.record-overview .device-status { margin-bottom: var(--space-4); }
+.record-overview .detail-finding { padding-inline: var(--space-3); }
+.record-overview .detail-finding:first-child { background: var(--bg-app); border-inline-start: 2px solid var(--accent); }
+.record-overview .control-rows { border-top: 0; }
+.record-overview .evidence-provenance { margin-top: var(--space-2); }
+.record-custody, .record-work, .device-history { max-width: 58rem; }
+.record-summary { padding-top: var(--space-2); }
+.record-summary .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem),1fr)); }
+.archive-record-action { margin-top: var(--space-4); }
+.device-timeline { border-block-start: 1px solid var(--border-subtle); margin-block: var(--space-2); }
+.device-timeline > li { display: grid; grid-template-columns: 18px minmax(0,1fr) auto; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-2); align-items: baseline; border-block-end: 1px solid var(--border-subtle); }
+.device-timeline li > svg { color: var(--text-secondary); align-self: start; margin-top: 3px; }
+.device-timeline li .notes { overflow-wrap: anywhere; }
+.device-event-kind { text-transform: uppercase; font: var(--text-label); letter-spacing: var(--tracking-label); color: var(--text-secondary); }
+.device-event-date { font: var(--text-small); color: var(--text-secondary); text-align: end; }
+.device-event-date span { display: block; }
+@media (min-width: 900px) {
+  .record-overview { grid-template-columns: minmax(0, 1.8fr) minmax(14rem, 1fr); }
+  .record-summary { border-inline-start: 1px solid var(--border-subtle); padding-inline-start: var(--space-5); }
+}
+@media (max-width: 599px) {
+  .device-record .record-back, .device-record .record-siblings button { min-height: 44px; }
+  .record-sections { gap: 0 var(--space-1); }
+  .record-section .detail-grid { grid-template-columns: 1fr; }
+  .device-timeline > li { grid-template-columns: 18px minmax(0,1fr); }
+  .device-event-date { grid-column: 2; text-align: start; }
+}

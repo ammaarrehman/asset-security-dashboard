@@ -1,0 +1,21 @@
+/* Minimal reset (replaces Tailwind's preflight, the only part of Tailwind the app used). */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100dvh; -webkit-font-smoothing: antialiased; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+svg { flex: none; }
+input, button, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+a { color: inherit; text-decoration: inherit; }
+ul, ol { list-style: none; padding: 0; }
+h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; overflow-wrap: anywhere; }
+p { overflow-wrap: anywhere; }
+table { border-collapse: collapse; border-spacing: 0; }
+th { text-align: inherit; font-weight: inherit; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+dialog { padding: 0; border: 0; color: inherit; }
+dl, dd { margin: 0; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

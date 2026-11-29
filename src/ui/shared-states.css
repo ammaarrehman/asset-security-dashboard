@@ -1,0 +1,27 @@
+.record-skeleton { margin-block-start: var(--space-4); max-width: 52rem; visibility: hidden; animation: skeleton-ready 0s 300ms forwards; }
+@keyframes skeleton-ready { to { visibility: visible; } }
+.record-skeleton > div { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-6);
+  min-height: var(--row-height); align-items: center; border-block-end: 1px solid var(--border-subtle); }
+.record-skeleton i { display: block; inline-size: 75%; block-size: 9px; border-radius: var(--radius-1); background: var(--bg-hover); }
+.record-skeleton i:nth-child(2) { inline-size: 62%; }
+.record-skeleton > div:nth-child(even) i:first-child { inline-size: 55%; }
+.load-failure { display: flex; gap: var(--space-3); align-items: start; background: var(--wash-danger);
+  border: 1px solid var(--border-subtle); border-inline-start: 3px solid var(--danger); padding: var(--space-4); border-radius: var(--radius-2); }
+.load-failure svg { flex: none; color: var(--danger); }
+.load-failure p { margin-block-end: var(--space-2); }
+.toast { pointer-events: auto; }
+.toast-close { display: grid; place-items: center; min-height: 24px; min-width: 24px; border-radius: var(--radius-1); }
+.toast-close:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.toast-close:focus-visible { outline-color: currentColor; }
+@media (max-width: 599px) {
+  .toast-close { min-height: var(--control-touch); min-width: var(--control-touch); }
+}
+.change-conflict { display: grid; gap: var(--space-2); padding: var(--space-3); margin-top: var(--space-3); grid-column: 1 / -1;
+  border: 1px solid var(--border-subtle); border-inline-start: 3px solid var(--status-gap); background: var(--wash-gap); border-radius: var(--radius-2); }
+.change-conflict summary { cursor: pointer; width: fit-content; min-height: 24px; }
+.change-conflict details p { margin-block: var(--space-1); }
+.change-conflict ul { padding-inline-start: var(--space-5); }
+.change-conflict .button { justify-self: start; }
+@media (max-width: 599px) {
+  .change-conflict summary { min-height: var(--control-touch); align-content: center; }
+}

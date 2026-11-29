@@ -1,0 +1,2 @@
+device_name,device_type,operating_system,owner,endpoint_protection,patch_status,backup_status,last_reviewed,notes
+Example Office Laptop,Laptop,Windows 11,Office,Unknown,Unknown,Unknown,,Fictional example. Replace with your device details.

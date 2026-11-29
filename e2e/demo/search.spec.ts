@@ -1,0 +1,92 @@
+import { expect, expectNoAxeViolations, expectNoOverflow, openDemo, test, ui } from '../fixtures'
+
+test('the demo palette searches local records and opens the existing device view', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await openDemo(page)
+  const search = page.getByRole('button', { name: 'Search demo' })
+  await search.click()
+  const palette = page.getByRole('dialog', { name: 'Search', exact: true })
+  const input = palette.getByRole('combobox')
+  await expect(input).toBeFocused()
+  await expect(palette.getByRole('option', { name: /Activity|Organization|New ticket/ })).toHaveCount(0)
+  await input.fill('archive workstation')
+  await expect(palette.getByRole('group', { name: 'Devices' }).getByRole('option', { name: /Archive Workstation/ })).toBeVisible()
+  await expectNoOverflow(page, 'mobile demo palette')
+  await expectNoAxeViolations(page, 'mobile demo palette')
+  await input.press('Enter')
+  await expect(ui(page).panel().getByRole('heading', { name: 'Archive Workstation' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(search).toBeFocused()
+})
+
+test('a mobile save notification remains above the navigation and can be dismissed by keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await openDemo(page)
+  await page.getByRole('button', { name: 'Search demo' }).click()
+  const search = page.getByRole('dialog', { name: 'Search', exact: true }).getByRole('combobox')
+  await search.fill('Add device')
+  await search.press('Enter')
+  const add = page.getByRole('dialog', { name: 'Add device' })
+  await add.getByLabel('Device name').fill('Fictional toast laptop')
+  await add.getByRole('button', { name: 'Save device' }).click()
+  const notice = page.getByRole('status').filter({ hasText: 'Device added.' })
+  await expect(notice).toBeVisible()
+  expect((await notice.boundingBox())!.y).toBeLessThan(120)
+  await notice.getByRole('button', { name: 'Dismiss notification' }).press('Enter')
+  await expect(notice).toHaveCount(0)
+  await expectNoOverflow(page, 'mobile save notification')
+})
+
+test('mobile palette fits a keyboard-sized visual viewport and keeps capped results discoverable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    // Keep the layout viewport fixed to exercise browsers where the keyboard only resizes the visible area.
+    const viewport = Object.assign(new EventTarget(), { height: 844, offsetTop: 0 })
+    Object.defineProperty(window, 'visualViewport', { value: viewport })
+  })
+  await openDemo(page)
+  const trigger = page.getByRole('button', { name: 'Search demo' })
+  await trigger.click()
+  const dialog = page.getByRole('dialog', { name: 'Search', exact: true })
+  const query = dialog.getByRole('combobox')
+  await expect(query).toHaveAttribute('placeholder', 'Search devices and findings…')
+  await expect(dialog).toContainText('Searches fictional records in this browser.')
+  await query.fill('windows')
+  const results = dialog.getByRole('listbox')
+  const devices = results.getByRole('group', { name: 'Devices', exact: true })
+  await expect(devices.getByRole('option')).toHaveCount(6)
+  await expect(devices.getByText('6 of 7 · Refine search')).toBeVisible()
+  await expect(dialog.getByRole('status')).toContainText('Showing 6 of 7 matches')
+
+  await page.evaluate(() => {
+    const viewport = window.visualViewport!
+    Object.assign(viewport, { height: 300, offsetTop: 36 })
+    viewport.dispatchEvent(new Event('resize'))
+    viewport.dispatchEvent(new Event('scroll'))
+  })
+  await expect.poll(async () => {
+    const box = await dialog.boundingBox()
+    return !!box && box.y >= 36 && box.y + box.height <= 336
+  }).toBe(true)
+  await expect(query).toBeFocused()
+  const view = await results.boundingBox()
+  await page.mouse.move(view!.x + view!.width / 2, view!.y + view!.height / 2)
+  await page.mouse.wheel(0, 170)
+  await expect.poll(() => results.evaluate((list) => list.scrollTop)).toBeGreaterThan(0)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  await query.press('ArrowUp')
+  const last = devices.getByRole('option').last()
+  await expect(last).toHaveAttribute('aria-selected', 'true')
+  await expect.poll(async () => {
+    const frame = await results.boundingBox()
+    const option = await last.boundingBox()
+    return !!frame && !!option && option.y >= frame.y - 1 && option.y + option.height <= frame.y + frame.height + 1
+  }).toBe(true)
+
+  await query.fill('windows archive')
+  await expect(devices.getByRole('option', { name: /Archive Workstation/ })).toBeVisible()
+  await query.press('Escape')
+  await expect(trigger).toBeFocused()
+})
