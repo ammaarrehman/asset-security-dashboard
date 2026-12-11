@@ -1,6 +1,8 @@
 # OathX
 
-OathX is an academic capstone and experimental portfolio project by Ammaar Rehman. It explores device inventory and security hygiene for small nonprofits. This release is for fictional demonstration and evaluation only. It helps teams see which devices they manage, which security controls they have recorded, what information is missing, and who is responsible for following up. Its rules turn saved observations into practical next steps for patching, endpoint protection, backups, and device reviews.
+OathX is an academic capstone and experimental portfolio project by Ammaar Rehman. It explores device inventory and security hygiene for small nonprofits. This release is for fictional demonstration and evaluation only. OathX helps teams record who is responsible for each device, identify gaps in recorded security controls, and track remediation. Its rules turn saved observations into practical next steps for patching, endpoint protection, backups, and device reviews.
+
+In December 2026, Cyber Ready Clinic awarded Ammaar Rehman **Most Innovative Use of AI** for OathX, his Fall 2026 capstone. [Official Cyber Ready Clinic capstone profile](https://www.cyberreadyclinic.com/practitioner1/capstones/oathx)
 
 [Try the fictional v2 demo](https://ammaarrehman.github.io/asset-security-dashboard/demo/) · [Open the original v1 capstone](https://ammaarrehman.github.io/asset-security-dashboard/) · [Read the original v1 documentation](https://github.com/ammaarrehman/asset-security-dashboard/blob/6ef0136d516979e10841fcbee30ae655b951bbba/README.md) · [Capstone presentation](docs/presentation/README.md)
 
