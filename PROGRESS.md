@@ -1,5 +1,9 @@
 # Progress
 
+## Capstone recognition (2026-12-10)
+
+- Recorded OathX’s **Most Innovative Use of AI** award from Cyber Ready Clinic, Fall 2026, in the README and linked to the official capstone profile.
+
 ## Presentation links — 2026-11-16
 
 - Added clickable LIVE DEMO and GITHUB SOURCE labels and visible addresses to Slide 6 through the canonical generator. Preserved exactly six slides, the conclusion and Thank you, all fonts and existing text sizes, graphite/teal styling, screenshot media, the original QR, and the approved 73-second embedded movie byte for byte. Slides 1–5 XML and rendered pixels are unchanged.
